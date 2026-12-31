@@ -1,0 +1,996 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>PowerWise AI</title>  <style>  
+  
+:root {  
+  --bg: #0b1220;  
+  --surface: #172337;  
+  --surface2: #202f45;  
+  --text: #f5f8fc;  
+  --muted: #a8b5c7;  
+  --accent: #45e0a0;  
+  --border: #304057;  
+}  
+  
+body[data-theme="light"] {  
+  --bg: #f2f6fb;  
+  --surface: #ffffff;  
+  --surface2: #eaf0f7;  
+  --text: #172337;  
+  --muted: #64748b;  
+  --accent: #07885d;  
+  --border: #d9e2ed;  
+}  
+  
+* {  
+  box-sizing: border-box;  
+}  
+  
+html {  
+  scroll-behavior: smooth;  
+}  
+  
+body {  
+  margin: 0;  
+  padding: 22px;  
+  font-family: Arial, sans-serif;  
+  background: var(--bg);  
+  color: var(--text);  
+  transition: background .25s, color .25s;  
+}  
+  
+.container {  
+  max-width: 1150px;  
+  margin: auto;  
+}  
+  
+header {  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  gap: 15px;  
+  flex-wrap: wrap;  
+  margin-bottom: 25px;  
+}  
+  
+.brand {  
+  display: flex;  
+  align-items: center;  
+  gap: 12px;  
+}  
+  
+.logo {  
+  font-size: 30px;  
+  background: var(--surface);  
+  padding: 10px;  
+  border-radius: 13px;  
+}  
+  
+h1 {  
+  color: var(--accent);  
+  font-size: 26px;  
+  margin: 0;  
+}  
+  
+.subtitle, .small {  
+  color: var(--muted);  
+  font-size: 13px;  
+  margin-top: 6px;  
+}  
+  
+.status {  
+  color: var(--accent);  
+  font-size: 12px;  
+  font-weight: bold;  
+}  
+  
+nav {  
+  display: flex;  
+  gap: 18px;  
+  flex-wrap: wrap;  
+  margin: 20px 0;  
+  padding: 14px;  
+  background: var(--surface);  
+  border: 1px solid var(--border);  
+  border-radius: 12px;  
+}  
+  
+nav a {  
+  color: var(--muted);  
+  text-decoration: none;  
+  font-size: 13px;  
+  font-weight: bold;  
+}  
+  
+nav a:hover {  
+  color: var(--accent);  
+}  
+  
+.card {  
+  background: var(--surface);  
+  padding: 19px;  
+  border-radius: 15px;  
+  margin-bottom: 16px;  
+  border: 1px solid var(--border);  
+  min-width: 0;  
+}  
+  
+.grid {  
+  display: grid;  
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));  
+  gap: 14px;  
+}  
+  
+.metric {  
+  font-size: 27px;  
+  font-weight: bold;  
+  color: var(--accent);  
+  margin-top: 12px;  
+  overflow-wrap: anywhere;  
+}  
+  
+h2 {  
+  font-size: 18px;  
+  margin-top: 0;  
+}  
+  
+.appliance {  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  padding: 13px 0;  
+  border-bottom: 1px solid var(--border);  
+  gap: 12px;  
+}  
+  
+button {  
+  background: var(--accent);  
+  border: none;  
+  color: #07150f;  
+  padding: 11px 15px;  
+  border-radius: 9px;  
+  font-weight: bold;  
+  cursor: pointer;  
+  margin: 5px 5px 5px 0;  
+}  
+  
+button.secondary {  
+  background: var(--surface2);  
+  color: var(--text);  
+  border: 1px solid var(--border);  
+}  
+  
+button:active {  
+  opacity: .7;  
+}  
+  
+button:focus-visible, a:focus-visible {  
+  outline: 2px solid var(--accent);  
+  outline-offset: 3px;  
+}  
+  
+.alert {  
+  background: #4a2b21;  
+  color: #ffd4ae;  
+  padding: 13px;  
+  border-radius: 10px;  
+  margin: 12px 0;  
+  font-size: 13px;  
+}  
+  
+.good {  
+  background: #153e32;  
+  color: #a6f4d1;  
+}  
+  
+body[data-theme="light"] .alert.good {  
+  background: #e1f6ed;  
+  color: #126342;  
+}  
+  
+body[data-theme="light"] .alert:not(.good) {  
+  background: #fff0e8;  
+  color: #8b3d18;  
+}  
+  
+.bar-bg {  
+  background: var(--border);  
+  height: 9px;  
+  border-radius: 10px;  
+  margin-top: 8px;  
+}  
+  
+.bar {  
+  background: var(--accent);  
+  height: 9px;  
+  border-radius: 10px;  
+  width: 0%;  
+}  
+  
+canvas {  
+  display: block;  
+  width: 100%;  
+  height: 180px;  
+}  
+  
+footer {  
+  color: var(--muted);  
+  text-align: center;  
+  font-size: 12px;  
+  padding: 20px 10px;  
+  line-height: 1.7;  
+}  
+  
+@media (max-width: 600px) {  
+  body {  
+    padding: 13px;  
+  }  
+  
+  h1 {  
+    font-size: 22px;  
+  }  
+  
+  .card {  
+    padding: 15px;  
+  }  
+  
+  .metric {  
+    font-size: 23px;  
+  }  
+  
+  nav {  
+    gap: 13px;  
+  }  
+}  
+  
+</style>
+</head>
+<body data-theme="dark">
+<!-- POWERWISEAI ACCOUNT SECTION -->  <section id="accountSection" style="  
+  max-width:500px;  
+  margin:30px auto;  
+  padding:22px;  
+  background:#172337;  
+  color:white;  
+  border-radius:15px;  
+  font-family:Arial,sans-serif;  
+">  
+  <h2>PowerWiseAI Account</h2>  
+  <p>Create an account or log in to access your profile.</p>    <h3>Create Account</h3>  
+  <form id="registerForm">  
+    <input id="registerEmail" type="email"  
+      placeholder="Email address" required  
+      autocomplete="email"  
+      style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">  <input id="registerPassword" type="password"  
+  placeholder="Password (minimum 8 characters)" required  
+  minlength="8" autocomplete="new-password"  
+  style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">  
+
+<button type="submit" style="padding:12px;width:100%;margin-top:8px;">  
+  Register  
+</button>
+
+  </form>    <hr style="margin:22px 0;">    <h3>Login</h3>  
+  <form id="loginForm">  
+    <input id="loginEmail" type="email"  
+      placeholder="Email address" required  
+      autocomplete="email"  
+      style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">  <input id="loginPassword" type="password"  
+  placeholder="Password" required  
+  autocomplete="current-password"  
+  style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">  
+
+<button type="submit" style="padding:12px;width:100%;margin-top:8px;">  
+  Login  
+</button>
+
+  </form>    <p id="accountMessage" role="status" aria-live="polite"></p>    <div id="userProfile" hidden>  
+    <h3>Welcome to PowerWiseAI!</h3>  
+    <p id="profileEmail"></p>  
+    <button id="logoutButton" type="button">Logout</button>  
+  </div>  
+</section>  <script>  
+const API_URL = "https://powerwise-ai-backend-847g.onrender.com";  
+  
+const message = document.getElementById("accountMessage");  
+  
+function showMessage(text) {  
+  message.textContent = text;  
+}  
+  
+document.getElementById("registerForm").addEventListener("submit", async function(event) {  
+  event.preventDefault();  
+  showMessage("Creating your account...");  
+  
+  const email = document.getElementById("registerEmail").value;  
+  const password = document.getElementById("registerPassword").value;  
+  
+  try {  
+    const response = await fetch(API_URL + "/register", {  
+      method: "POST",  
+      headers: {"Content-Type": "application/json"},  
+      body: JSON.stringify({email, password})  
+    });  
+  
+    const data = await response.json();  
+    showMessage(data.message || "Registration failed.");  
+  } catch (error) {  
+    showMessage("Connection error. Please try again.");  
+  }  
+});  
+  
+document.getElementById("loginForm").addEventListener("submit", async function(event) {  
+  event.preventDefault();  
+  showMessage("Logging in...");  
+  
+  const email = document.getElementById("loginEmail").value;  
+  const password = document.getElementById("loginPassword").value;  
+  
+  try {  
+    const response = await fetch(API_URL + "/login", {  
+      method: "POST",  
+      headers: {"Content-Type": "application/json"},  
+      body: JSON.stringify({email, password})  
+    });  
+  
+    const data = await response.json();  
+  
+    if (!response.ok) {  
+      showMessage(data.message || "Login failed.");  
+      return;  
+    }  
+  
+    sessionStorage.setItem("powerwiseToken", data.access_token);  
+    await loadProfile();  
+    showMessage("Login successful!");  
+  } catch (error) {  
+    showMessage("Connection error. Please try again.");  
+  }  
+});  
+  
+async function loadProfile() {  
+  const token = sessionStorage.getItem("powerwiseToken");  
+  
+  if (!token) return;  
+  
+  try {  
+    const response = await fetch(API_URL + "/me", {  
+      headers: {  
+        "Authorization": "Bearer " + token  
+      }  
+    });  
+  
+    if (!response.ok) {  
+      sessionStorage.removeItem("powerwiseToken");  
+      showMessage("Session expired. Please log in again.");  
+      return;  
+    }  
+  
+    const user = await response.json();  
+  
+    document.getElementById("profileEmail").textContent =  
+      "Logged in as: " + user.email;  
+  
+    document.getElementById("userProfile").hidden = false;  
+  } catch (error) {  
+    showMessage("Could not load your profile.");  
+  }  
+}  
+  
+document.getElementById("logoutButton").addEventListener("click", function() {  
+  sessionStorage.removeItem("powerwiseToken");  
+  document.getElementById("userProfile").hidden = true;  
+  showMessage("You have logged out.");  
+});  
+  
+loadProfile();  
+</script>
+<!-- END POWERWISEAI ACCOUNT SECTION -->  <div class="container">    <header>  
+    <div class="brand">  
+      <div class="logo">⚡</div>  
+      <div>  
+        <h1>PowerWiseAI</h1>  
+        <div class="subtitle">Intelligent Energy Management Platform</div>  
+      </div>  
+    </div>  <div>  
+  <div class="status">● DEMO LIVE</div>  
+  <button class="secondary" onclick="toggleTheme()" id="themeButton">  
+    ☀️ Light Mode  
+  </button>  
+</div>
+
+  </header>    <nav>  
+    <a href="#dashboard">Dashboard</a>  
+    <a href="#applianceSection">appliances</a>  
+    <a href="#alertsSection">Alerts</a>  
+    <a href="#intelligence">AI Intelligence</a>  
+  </nav>    <section id="dashboard">  
+    <div class="card">  
+      <h2>⚡ Energy Overview</h2>  
+      <div class="small">Current simulated power usage</div>  
+      <div class="metric" id="power">0 W</div>  
+      <div class="small">Live power consumption</div>  
+    </div>  <div class="grid">  
+
+  <div class="card">  
+    <div class="small">Daily Energy</div>  
+    <div class="metric" id="energy">0 kWh</div>  
+  </div>  
+
+  <div class="card">  
+    <div class="small">Estimated Bill</div>  
+    <div class="metric" id="bill">₹0</div>  
+  </div>  
+
+  <div class="card">  
+    <div class="small">Energy Status</div>  
+    <div class="metric" id="health">Good</div>  
+  </div>  
+
+</div>  
+
+<div class="card">  
+  <h2>📊 Consumption History</h2>  
+  <canvas id="chart" width="600" height="260"></canvas>  
+  <div class="small">  
+    Simulated power readings over time (watts)  
+  </div>  
+</div>
+
+  </section>     <section id="applianceSection" class="card">  
+    <h2>🏠 Appliance Monitoring</h2>  
+    <div class="small">Monitor and control simulated appliances.</div>  
+    <div id="appliances"></div>  
+  </section>    <section id="alertsSection" class="card">  
+    <h2>🚨 Smart Alerts</h2>  <div id="alerts" class="alert good">  
+  No unusual usage detected.  
+</div>  
+
+<button onclick="simulateSpike()">  
+  Simulate Power Spike  
+</button>  
+
+<button class="secondary" onclick="resetDemo()">  
+  Reset Demo  
+</button>
+
+  </section>    <section class="card">  
+    <h2>🤖 AI Energy Advisor</h2>  
+    <p id="advice" class="small">  
+      Analysing electricity usage...  
+    </p>  
+    <button onclick="getAdvice()">Get Recommendations</button>  
+  </section>    <section id="intelligence" class="card">  <h2>🧠 PowerWise Intelligence Center</h2>  
+
+<p class="small">  
+  Smart analysis of simulated electricity data.  
+</p>  
+
+<div class="grid">  
+
+  <div class="card">  
+    <div class="small">Tomorrow's Prediction</div>  
+    <div class="metric" id="tomorrow">--</div>  
+    <div class="small">kWh</div>  
+  </div>  
+
+  <div class="card">  
+    <div class="small">AI Prediction</div>  
+    <div class="metric" id="aiPrediction">--</div>  
+    <div class="small">kWh</div>  
+  </div>  
+
+  <div class="card">  
+    <div class="small">Monthly Bill Forecast</div>  
+    <div class="metric" id="monthly">--</div>  
+    <div class="small">Estimated ₹</div>  
+  </div>  
+
+</div>  
+
+<div class="alert good">  
+  🧠 ML Model: Linear Regression<br>  
+  Training samples: 7 simulated days<br>  
+  Prediction: Next-day electricity consumption<br>  
+  Status: Demo model  
+</div>  
+
+<h2>📊 Appliance Analysis</h2>  
+<div id="analysis"></div>  
+
+<h2>🔍 Wastage Analysis</h2>  
+<div id="wastage" class="alert good">  
+  Press Analyse to check usage.  
+</div>  
+
+<h2>💡 Smart Saving Suggestions</h2>  
+<div id="smartTips" class="small">  
+  Waiting for analysis...  
+</div>  
+
+<button onclick="runIntelligence()">  
+  Run Smart Analysis  
+</button>
+
+  </section>    <footer>  
+    PowerWiseAI | Student Hackathon Prototype<br>  
+    Simulated data – No physical sensor connected  
+  </footer>  </div>  <script>  
+  
+// Appliance information  
+const devices = [  
+  {name:"Fan", watts:75, hours:10, on:true},  
+  {name:"Air Conditioner", watts:1200, hours:5, on:false},  
+  {name:"Refrigerator", watts:150, hours:12, on:true},  
+  {name:"Lights", watts:40, hours:6, on:true},  
+  {name:"Television", watts:100, hours:4, on:false}  
+];  
+  
+let spike = false;  
+let history = [180,220,190,260,210,300,240,280];  
+let previousPower = 0;  
+  
+// Estimated electricity tariff.  
+// Change this to match your local tariff.  
+const tariff = 8;  
+  
+function totalPower() {  
+  let total = 0;  
+  
+  devices.forEach(device => {  
+    if(device.on) {  
+      total += device.watts;  
+    }  
+  });  
+  
+  return total;  
+}  
+  
+function dailyEnergy() {  
+  let total = 0;  
+  
+  devices.forEach(device => {  
+    total += device.watts * device.hours / 1000;  
+  });  
+  
+  return total;  
+}  
+  
+function renderAppliances() {  
+  const area = document.getElementById("appliances");  
+  
+  area.innerHTML = "";  
+  
+  devices.forEach((device,index) => {  
+    const item = document.createElement("div");  
+    item.className = "appliance";  
+  
+    const info = document.createElement("div");  
+    info.innerHTML =  
+      "<b>" + device.name + "</b><br>" +  
+      "<span class='small'>" +  
+      device.watts + " W rated power</span>";  
+  
+    const button = document.createElement("button");  
+    button.className = device.on ? "" : "secondary";  
+    button.textContent = device.on ? "ON" : "OFF";  
+  
+    button.onclick = () => {  
+      device.on = !device.on;  
+      renderAppliances();  
+      updateDashboard();  
+    };  
+  
+    item.appendChild(info);  
+    item.appendChild(button);  
+    area.appendChild(item);  
+  });  
+}  
+  
+function drawChart() {  
+  const canvas = document.getElementById("chart");  
+  const ctx = canvas.getContext("2d");  
+  
+  const w = canvas.width;  
+  const h = canvas.height;  
+  
+  ctx.clearRect(0,0,w,h);  
+  
+  const max = Math.max(500,...history) * 1.2;  
+  
+  ctx.strokeStyle = "#40516a";  
+  ctx.lineWidth = 1;  
+  
+  for(let i=0;i<5;i++) {  
+    let y = 20 + i * 50;  
+    ctx.beginPath();  
+    ctx.moveTo(35,y);  
+    ctx.lineTo(w-10,y);  
+    ctx.stroke();  
+  }  
+  
+  ctx.beginPath();  
+  
+  history.forEach((value,index) => {  
+    const x = 40 + index * ((w-60)/7);  
+    const y = 220 - (value/max)*190;  
+  
+    if(index===0) ctx.moveTo(x,y);  
+    else ctx.lineTo(x,y);  
+  });  
+  
+  ctx.strokeStyle = "#45e0a0";  
+  ctx.lineWidth = 4;  
+  ctx.stroke();  
+  
+  history.forEach((value,index) => {  
+    const x = 40 + index * ((w-60)/7);  
+    const y = 220 - (value/max)*190;  
+  
+    ctx.beginPath();  
+    ctx.arc(x,y,5,0,Math.PI*2);  
+    ctx.fillStyle = "#45e0a0";  
+    ctx.fill();  
+  });  
+}  
+  
+function updateDashboard() {  
+  
+  let power = totalPower();  
+  
+  // Add a simulated abnormal power increase  
+  if(spike) power += 800;  
+  
+  document.getElementById("power").textContent =  
+    power + " W";  
+  
+  // Daily energy based on appliance schedules  
+  let energy = dailyEnergy();  
+  
+  if(spike) energy += 0.8;  
+  
+  document.getElementById("energy").textContent =  
+    energy.toFixed(2) + " kWh";  
+  
+  document.getElementById("bill").textContent =  
+    "₹" + (energy * tariff).toFixed(2);  
+  
+  // Rule-based anomaly detection  
+  const unusual = power > 1000;  
+  
+  const alert = document.getElementById("alerts");  
+  
+  if(unusual) {  
+    alert.className = "alert";  
+    alert.textContent =  
+      "⚠ Unusual power usage detected! Check high-power appliances.";  
+  } else {  
+    alert.className = "alert good";  
+    alert.textContent =  
+      "✓ Power usage is within the demo safety threshold.";  
+  }  
+  
+  document.getElementById("health").textContent =  
+    unusual ? "Warning" : "Good";  
+  
+  if(previousPower !== power) {  
+    history.push(power);  
+    if(history.length > 8) history.shift();  
+    previousPower = power;  
+  }  
+  
+  drawChart();  
+}  
+  
+function simulateSpike() {  
+  spike = true;  
+  updateDashboard();  
+}  
+  
+function resetDemo() {  
+  spike = false;  
+  
+  devices.forEach(device => {  
+    device.on = ["Fan","Refrigerator","Lights"]  
+      .includes(device.name);  
+  });  
+  
+  previousPower = 0;  
+  renderAppliances();  
+  updateDashboard();  
+  
+  document.getElementById("advice").textContent =  
+    "Demo reset. Analysing your appliance usage.";  
+}  
+  
+  
+function getAdvice() {  
+  
+  let advice = [];  
+  
+  let power = totalPower();  
+  
+  // Check high power consumption  
+  if (power > 1000) {  
+    advice.push(  
+      "⚠ High electricity consumption detected. Check high-power appliances."  
+    );  
+  }  
+  
+  // Check AC usage  
+  if (devices[1].on) {  
+    advice.push(  
+      "❄ Your AC is ON. Use an energy-efficient temperature setting and switch it off when not needed."  
+    );  
+  }  
+  
+  // Check television  
+  if (devices[4].on) {  
+    advice.push(  
+      "📺 Switch off your TV when it is not being used."  
+    );  
+  }  
+  
+  // General recommendation  
+  if (advice.length === 0) {  
+    advice.push(  
+      "✅ Your simulated energy usage is currently normal. Continue monitoring appliances and avoid unnecessary electricity usage."  
+    );  
+  }  
+  
+  document.getElementById("advice").innerHTML =  
+    advice.map(item => "<p>" + item + "</p>").join("");  
+  
+}  
+  
+  
+// Generate simulated changing readings  
+function simulateReadings() {  
+  let base = totalPower();  
+  
+  let variation = Math.round(Math.random()*20)-10;  
+  
+  let reading = Math.max(0,base+variation);  
+  
+  if(spike) reading += 800;  
+  
+  document.getElementById("power").textContent =  
+    reading + " W";  
+  
+  history.push(reading);  
+  
+  if(history.length > 8) history.shift();  
+  
+  drawChart();  
+}  
+  
+renderAppliances();  
+updateDashboard();  
+  
+setInterval(simulateReadings,3000);  
+  
+  
+// POWERWISE AI - STAGE 2 INTELLIGENCE ENGINE  
+  
+// Seven days of example energy consumption (kWh).  
+// These are simulated historical readings.  
+const weeklyEnergy = [  
+  5.2, 6.1, 5.8, 7.0, 6.5, 7.4, 6.8  
+];  
+  
+// Calculate average daily consumption  
+function averageEnergy() {  
+  let total = weeklyEnergy.reduce((sum, value) => sum + value, 0);  
+  return total / weeklyEnergy.length;  
+}  
+  
+  
+// POWERWISE AI - TRAINED LINEAR REGRESSION  
+  
+  
+function predictEnergy() {  
+  
+  // Historical training dataset  
+  const days = [1, 2, 3, 4, 5, 6, 7];  
+  
+  const energy = [  
+    5.2, 6.1, 5.8, 7.0, 6.5, 7.4, 6.8  
+  ];  
+  
+  const n = days.length;  
+  
+  // Calculate averages  
+  const meanX =  
+    days.reduce((a, b) => a + b, 0) / n;  
+  
+  const meanY =  
+    energy.reduce((a, b) => a + b, 0) / n;  
+  
+  // Calculate slope  
+  let numerator = 0;  
+  let denominator = 0;  
+  
+  for (let i = 0; i < n; i++) {  
+    numerator +=  
+      (days[i] - meanX) * (energy[i] - meanY);  
+  
+    denominator +=  
+      Math.pow(days[i] - meanX, 2);  
+  }  
+  
+  const slope = numerator / denominator;  
+  
+  // Calculate intercept  
+  const intercept = meanY - slope * meanX;  
+  
+  // Predict next day  
+  const prediction = intercept + slope * 8;  
+  
+  return Math.max(0, prediction);  
+}  
+  
+  
+  
+// Forecast monthly electricity bill  
+function predictMonthlyBill() {  
+  let tomorrow = predictEnergy();  
+  
+  return tomorrow * 30 * tariff;  
+}  
+  
+
+// Analyse appliance consumption
+function analyseAppliances() {
+  const sorted = [...devices].sort((a, b) =>
+    (b.watts * b.hours) - (a.watts * a.hours)
+  );
+
+  let html = "";
+
+  sorted.forEach(device => {
+    const consumption = device.watts * device.hours / 1000;
+
+    html += `
+      <div class="appliance">
+        <div>
+          <b>${device.name}</b>
+          <div class="small">
+            Estimated daily usage: ${consumption.toFixed(2)} kWh
+          </div>
+        </div>
+        <b>${device.on ? "ON" : "OFF"}</b>
+      </div>
+    `;
+  });
+
+  document.getElementById("analysis").innerHTML = html;
+}
+
+// Detect possible energy wastage
+function detectWastage() {
+  const activeDevices = devices.filter(device => device.on);
+  const highUsage = activeDevices.filter(device => device.watts >= 500);
+  const area = document.getElementById("wastage");
+
+  if (highUsage.length > 0) {
+    area.className = "alert";
+    area.textContent =
+      "High-power appliances currently ON: " +
+      highUsage.map(device => device.name).join(", ") +
+      ". Review whether they are needed.";
+  } else {
+    area.className = "alert good";
+    area.textContent =
+      "No high-power appliance is currently ON in this simulation.";
+  }
+}
+
+// Generate energy-saving suggestions
+function generateSmartTips() {
+  const tips = [];
+
+  if (devices[1].on) {
+    tips.push("Use the air conditioner only when needed.");
+  }
+
+  if (devices[4].on) {
+    tips.push("Switch off the television when it is not being used.");
+  }
+
+  if (devices[0].on) {
+    tips.push("Switch off the fan when the room is unoccupied.");
+  }
+
+  if (devices[3].on) {
+    tips.push("Turn off unnecessary lights when leaving a room.");
+  }
+
+  if (tips.length === 0) {
+    tips.push("Continue monitoring your simulated electricity usage.");
+  }
+
+  document.getElementById("smartTips").innerHTML =
+    tips.map(tip => "<p>💡 " + tip + "</p>").join("");
+}
+
+// Run intelligence analysis
+function runIntelligence() {
+  const tomorrow = predictEnergy();
+  const monthly = predictMonthlyBill();
+
+  document.getElementById("tomorrow").textContent =
+    tomorrow.toFixed(2);
+
+  document.getElementById("aiPrediction").textContent =
+    tomorrow.toFixed(2);
+
+  document.getElementById("monthly").textContent =
+    "₹" + monthly.toFixed(2);
+
+  analyseAppliances();
+  detectWastage();
+  generateSmartTips();
+}
+
+// Load actual prediction from Python backend
+async function loadPythonPrediction() {
+  const predictionElement = document.getElementById("tomorrow");
+
+  try {
+    predictionElement.textContent = "Connecting...";
+
+    const response = await fetch(
+      "https://powerwise-ai-backend-847g.onrender.com/predict"
+    );
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
+
+    const data = await response.json();
+    const prediction = Number(data.predicted_energy);
+
+    if (!Number.isFinite(prediction)) {
+      throw new Error("Invalid prediction received");
+    }
+
+    predictionElement.textContent = prediction.toFixed(2);
+    document.getElementById("aiPrediction").textContent =
+      prediction.toFixed(2);
+
+    document.getElementById("monthly").textContent =
+      "₹" + (prediction * 30 * tariff).toFixed(2);
+
+  } catch (error) {
+    console.error("Python prediction error:", error);
+    predictionElement.textContent = "Unavailable";
+  }
+}
+
+// Theme switching
+function toggleTheme() {
+  const body = document.body;
+  const isLight = body.getAttribute("data-theme") === "light";
+
+  if (isLight) {
+    body.setAttribute("data-theme", "dark");
+    document.getElementById("themeButton").textContent =
+      "☀️ Light Mode";
+  } else {
+    body.setAttribute("data-theme", "light");
+    document.getElementById("themeButton").textContent =
+      "🌙 Dark Mode";
+  }
+}
+
+// Initial loading
+runIntelligence();
+loadPythonPrediction();
+
+
+</script>
+
+</body>
+</html>
